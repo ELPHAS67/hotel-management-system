@@ -1,0 +1,7 @@
+node_modules/
+.env
+hotel.db
+hotel.db-shm
+hotel.db-wal
+npm-debug.log*
+.DS_Store
