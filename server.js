@@ -9,6 +9,11 @@ const app = express();
 const db = new Database(process.env.DB_PATH || path.join(__dirname, "hotel.db"));
 const PORT = Number(process.env.PORT) || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const SESSION_SECRET = process.env.SESSION_SECRET;
+
+if (process.env.NODE_ENV === "production" && (!ADMIN_PASSWORD || !SESSION_SECRET)) {
+  throw new Error("Set ADMIN_PASSWORD and SESSION_SECRET before starting in production.");
+}
 
 db.pragma("journal_mode = WAL");
 db.exec(`
@@ -36,7 +41,7 @@ app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: false, limit: "20kb" }));
 app.use(session({
   name: "hotel.sid",
-  secret: process.env.SESSION_SECRET || "development-only-change-this-secret",
+  secret: SESSION_SECRET || "development-only-change-this-secret",
   resave: false,
   saveUninitialized: false,
   cookie: {
