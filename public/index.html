@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Book a comfortable stay at Hotel Godka in Nairobi.">
+  <title>Hotel Godka | Rooms and Accommodation</title><link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">Hotel Godka</a><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Accommodation</a><a href="menu.html">Restaurant Menu</a><a href="chefs.html">Our Chefs</a><a href="contact.html">Contact</a></nav></header>
+<main>
+<section class="hero"><p class="eyebrow">A comfortable stay in Nairobi</p><h1>Welcome to Hotel Godka</h1><p>Settle into a comfortable room, enjoy a meal at our restaurant and let our team take care of the details.</p><a class="booking-button" href="#booking">Book a room</a></section>
+<section class="welcome-bar"><div><strong>Comfortable</strong><span>guest rooms</span></div><div><strong>Friendly</strong><span>front desk</span></div><div><strong>On-site</strong><span>dining</span></div><div><strong>Free</strong><span>Wi-Fi</span></div></section>
+<section class="content accommodation"><p class="eyebrow">Find your space</p><h2>Choose a room</h2><p class="section-intro">Select the room that suits your stay. Prices and availability should be confirmed with the hotel.</p>
+<div class="room-grid">
+<article class="card room-card"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Neat standard hotel room"><div class="room-details"><h3>Standard Room</h3><p>A welcoming room for one or two guests.</p><p class="room-price">KES 4,366 <span>per night</span></p><button class="room-details-button" type="button" data-room-details="standard">View room details</button><div class="room-full-details" hidden><p>Double bed, private bathroom, wardrobe, desk and Wi-Fi.</p></div></div></article>
+<article class="card room-card"><img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Spacious hotel suite"><div class="room-details"><h3>Deluxe Suite</h3><p>Extra room to relax, with a separate sitting area.</p><p class="room-price">KES 10,874 <span>per night</span></p><button class="room-details-button" type="button" data-room-details="deluxe">View room details</button><div class="room-full-details" hidden><p>King bed, sofa, private bathroom, desk and Wi-Fi.</p></div></div></article>
+<article class="card room-card"><img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Family hotel room"><div class="room-details"><h3>Family Room</h3><p>Sleeping space for families and small groups.</p><p class="room-price">KES 14,779 <span>per night</span></p><button class="room-details-button" type="button" data-room-details="family">View room details</button><div class="room-full-details" hidden><p>One double bed, two single beds, private bathroom and Wi-Fi.</p></div></div></article>
+</div></section>
+<section class="content" id="booking"><p class="eyebrow">Plan your stay</p><h2>Room booking request</h2><p class="section-intro">Check availability, then send your details. The hotel will contact you to confirm the booking.</p>
+<form class="submission-form card" data-record-form data-room-booking-form method="post" action="/api/records">
+<input type="hidden" name="type" value="room_booking"><div class="form-grid">
+<label>Full name<input name="name" autocomplete="name" required maxlength="120"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+<label>Room type<select name="roomType" required><option value="">Choose a room</option><option value="standard">Standard Room</option><option value="deluxe">Deluxe Suite</option><option value="family">Family Room</option></select></label>
+<label>Check-in<input name="checkIn" type="date" data-date-min="today" required></label><label>Check-out<input name="checkOut" type="date" data-date-min="today" required></label>
+<label>Guests<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Payment preference<select name="paymentMethod" required><option value="">Choose one</option><option value="mpesa">M-Pesa on confirmation</option><option value="card">Card at the hotel</option><option value="cash">Cash at the hotel</option></select></label>
+<label class="form-wide">Additional notes<textarea name="note" rows="3" maxlength="1000"></textarea></label></div>
+<p class="privacy-note">No payment is collected on this website. Do not enter your card or M-Pesa PIN.</p><button class="secondary-button" id="check-room-availability" type="button">Check availability</button><p class="availability-status" id="room-availability-status" role="status">Choose a room and dates to check.</p><button class="booking-button" type="submit" disabled>Send booking request</button><p class="form-status" role="status" aria-live="polite"></p></form>
+</section></main><footer><p>Hotel Godka · Nairobi</p><p><a href="menu.html">Restaurant Menu</a> · <a href="chefs.html">Our Chefs</a> · <a href="contact.html">Contact</a> · <a href="admin.html">Staff login</a></p></footer><script src="site.js" defer></script>
+</body></html>
